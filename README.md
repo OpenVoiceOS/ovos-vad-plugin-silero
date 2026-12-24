@@ -47,6 +47,7 @@ The input audio must be 16 kHz, 16-bit, mono PCM. The plugin does not convert 32
 }
 ```
 
+<!-- keys: SileroVAD threshold -->
 | Key | Default | Effect |
 | :--- | :--- | :--- |
 | `threshold` | `0.2` | A chunk with a speech probability below this value is silence |

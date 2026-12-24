@@ -47,5 +47,6 @@ The script uses only the standard library. No workflow runs it.
 - `test/test_verifier.py` requires that the verifier accepts a short word after silence or before silence.
 - It also requires that the verifier rejects silence, low noise and audio of less than one frame.
 - It also requires that a result does not depend on the call before it.
-- Open pull requests against `dev`. A merge to `dev` publishes an alpha (`.github/workflows/release_workflow.yml`).
+- Open pull requests against `dev`. A merge to `dev` publishes an alpha (`.github/workflows/release_workflow.yml`), unless the pull request changes only documentation.
+- For that workflow, a script in `docs/` is not documentation.
 - When you change a key or a default, change the key table in `README.md` or `docs/`, then run the docs check.

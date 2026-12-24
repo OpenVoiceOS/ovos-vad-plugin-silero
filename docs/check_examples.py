@@ -67,7 +67,7 @@ def rows(text):
     return lines[2:]
 
 
-compared = {"key tables": 0, "entry point tables": 0, "config blocks": 0,
+compared = {"key tables": 0, "short key tables": 0, "entry point tables": 0, "config blocks": 0,
             "python blocks": 0, "outputs": 0, "derived sentences": 0}
 
 for page in PAGES:
@@ -84,11 +84,13 @@ for page in PAGES:
                 fail(page, f"{cls}.{key} default {table[key]} != {want}")
         compared["key tables"] += 1
 
-    # Short key tables without a marker must still give the code default.
-    for match in re.finditer(r"^\| `threshold` \| `([^`]+)` \|", text, re.M):
-        allowed = {str(keys[c]["threshold"]) for c in keys}
-        if match[1] not in allowed:
-            fail(page, f"threshold default {match[1]} is not a code default")
+    # A short key table names its class and the keys that it shows.
+    for match in re.finditer(r"<!-- keys: (\w+) ([\w ]+) -->\n", text):
+        table = {r[0].strip("`"): r[1] for r in rows(text[match.end():])}
+        want = {key: f"`{keys[match[1]][key]}`" for key in match[2].split()}
+        if table != want:
+            fail(page, f"{match[1]} short table {table} != code {want}")
+        compared["short key tables"] += 1
 
     for match in re.finditer(r"<!-- entry-points -->\n", text):
         names = {r[0].strip("`") for r in rows(text[match.end():])}
