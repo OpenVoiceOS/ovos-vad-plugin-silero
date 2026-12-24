@@ -41,7 +41,7 @@ The listener loads each installed verifier unless its block has `"enabled": fals
 
 ## Pre-wake VAD
 
-The key `listener.vad_pre_wake_enabled` makes the listener run the VAD before the wake word engine. The stock `mycroft.conf` says that the verifier is of no use while this key is `true`.
+The key `listener.vad_pre_wake_enabled` makes the listener run the VAD before the wake word engine. The stock `mycroft.conf` of the `ovos-config` prereleases says that the verifier is of no use while this key is `true`.
 
 With the key at `true`, the audio that the verifier gets starts after the chunk in which the VAD finds speech. The start of the wake word can then be absent from that audio. Set the key to `false` when you use the verifier.
 
