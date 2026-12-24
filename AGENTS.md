@@ -12,7 +12,7 @@ Two OpenVoiceOS plugins that run a bundled Silero VAD ONNX model: a voice activi
 | `pyproject.toml` | Metadata, dependencies, entry points |
 | `test/test_verifier.py` | Verifier decisions on `test/fixtures/command.wav`, silence and noise |
 | `test/test_e2e_listener.py` | VAD plugin alone and in the `ovoscope` listener harness |
-| `test/conftest.py` | Skips the end-to-end file below Python 3.10 |
+| `test/conftest.py` | Skips the end-to-end file when the Python version is too old for `ovoscope` |
 | `docs/` | User pages. `docs/check_examples.py` compares their tables with the code |
 
 ## Setup and test
@@ -43,7 +43,7 @@ The script uses only the standard library. No workflow runs it.
 
 ## Rules
 
-- Entry points: `ovos-vad-plugin-silero` in `opm.VAD`, `ovos-ww-verifier-silero` in `opm.wake_word.verifier`. `.github/workflows/opm-check.yml` requires that the plugin manager finds them.
+- Entry points: `ovos-vad-plugin-silero` in `opm.VAD`, `ovos-ww-verifier-silero` in `opm.wake_word.verifier`. `.github/workflows/opm-check.yml` reports if the plugin manager finds each plugin type. A type that it does not find does not fail the workflow, so read the report.
 - `test/test_verifier.py` requires that the verifier accepts a short word after silence or before silence.
 - It also requires that the verifier rejects silence, low noise and audio of less than one frame.
 - It also requires that a result does not depend on the call before it.
